@@ -1,44 +1,75 @@
-# Café Finder ☕
 
-A beginner-friendly café discovery website focused on Chennai. It includes a responsive interface, café search using Google Maps Platform, map markers, and browser-based favourites.
+# ☕ Café Finder
 
-## Features
-- Search cafés and neighbourhoods
-- View live Google Places results and map markers (API key required)
-- Save favourites in browser local storage
-- Responsive layout for desktop and mobile
-- Demo cards when no API key is configured
+Discover your next favourite café in Chennai!
 
-## Tech stack
-HTML, CSS, JavaScript, Google Maps JavaScript API, Places API (New).
+Café Finder is a web-based application that helps users discover cafés, coffee shops, bakeries and restaurants in Chennai. Users can search locations, explore results on an interactive map and save their favourite places.
 
-## Run locally on Windows
-1. Install Visual Studio Code and Google Chrome.
-2. Open this folder in VS Code.
-3. Install the **Live Server** extension in VS Code.
-4. Right-click `index.html` and choose **Open with Live Server**.
-5. The site opens in your browser. Without a Google Maps key, it runs in demo mode.
+## 🌐 Live Demo
 
-## Enable live Google Maps search
-1. Create a Google Cloud project.
-2. Set up billing or request a no-cost Maps Demo Key if eligible.
-3. Enable **Maps JavaScript API** and **Places API (New)**.
-4. Create an API key and restrict it to the required APIs and your local website referrer.
-5. Open `js/config.js` and paste the key into `GOOGLE_MAPS_API_KEY`.
-6. Refresh the website.
+https://febiyasanto.github.io/cafe-finder/
 
-Official setup guide: https://developers.google.com/maps/documentation/javascript/get-api-key
+## ✨ Features
 
-## Important API-key safety
-This is a frontend learning project, so the browser must receive the Maps JavaScript API key. Restrict the key by website referrer and API. Never commit an unrestricted key. For production, review Google's current security and billing guidance.
+- 🔍 Search for cafés by location or keyword.
+- 📍 Explore café locations on an interactive map.
+- 🗺️ View café markers using Leaflet.
+- ❤️ Save and manage favourite cafés.
+- 🏷️ Filter cafés by category.
+- 📱 Responsive website design.
 
-## Current limitations
-- The four default cards are clearly labelled sample places, not verified business listings.
-- Google Places does not reliably provide amenities such as Wi-Fi, power outlets, or noise level for every café. Those features need a separate user-review/community data model.
-- Favourites are stored in the current browser only. Add a backend/database and authentication for cross-device accounts.
+## 🛠️ Technologies Used
 
-## Suggested next improvements
-- Add user-submitted Wi-Fi, outlet, seating and noise ratings
-- Add filters based on community ratings
-- Add login and cloud-synced favourites
-- Add tests and deployment
+- HTML5
+- CSS3
+- JavaScript
+- Leaflet.js
+- OpenStreetMap
+- Nominatim API
+- Local Storage
+
+## 📂 Project Structure
+
+```text
+cafe-finder/
+│
+├── index.html
+├── README.md
+├── .gitignore
+│
+├── css/
+│   └── styles.css
+│
+└── js/
+    ├── config.js
+    └── app.js
+```
+
+## ⚙️ How to Run Locally
+
+1. Clone this repository:
+
+   ```bash
+   git clone https://github.com/febiyasanto/cafe-finder.git
+   ```
+
+2. Open the project folder.
+
+3. Open `index.html` using VS Code Live Server.
+
+4. Start exploring cafés!
+
+## 🗺️ Data and Map Sources
+
+- OpenStreetMap – Map data and map tiles.
+- Nominatim – Location search service.
+
+## 👩‍💻 Developer
+
+**Febiya Santo**
+
+GitHub: https://github.com/febiyasanto
+
+---
+
+⭐ If you like this project, consider giving it a star!
