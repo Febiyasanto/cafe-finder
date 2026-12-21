@@ -1,80 +1,508 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Discover cafés around Chennai with Café Finder.">
-  <title>Café Finder | Discover your next favourite café</title>
+
+  <meta
+    name="description"
+    content="Discover cafés around Chennai with Café Finder. Search cafés, explore locations and save your favourites."
+  >
+
+  <title>Café Finder | Discover Your Favourite Café</title>
+
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Leaflet Map CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  >
+
+  <!-- Main CSS -->
   <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Map and layout fallback styles -->
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "DM Sans", sans-serif;
+    }
+
+    .page-container {
+      width: min(1200px, 92%);
+      margin: 0 auto;
+    }
+
+    .site-header {
+      padding: 22px 0;
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .hero {
+      padding: 55px 0 35px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 5vw, 48px);
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto 25px;
+      line-height: 1.7;
+    }
+
+    .search-form {
+      display: flex;
+      gap: 10px;
+      max-width: 650px;
+      margin: 25px auto;
+    }
+
+    .search-form input {
+      flex: 1;
+      min-width: 0;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      font: inherit;
+    }
+
+    .search-form button,
+    .quick-search button,
+    .filter-buttons button {
+      padding: 11px 17px;
+      border: 0;
+      border-radius: 9px;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .quick-search,
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .main-content {
+      padding: 25px 0 50px;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      align-items: start;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .cafe-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .map-panel {
+      position: sticky;
+      top: 20px;
+    }
+
+    #map {
+      width: 100%;
+      height: 450px;
+      min-height: 400px;
+      border-radius: 14px;
+      z-index: 1;
+    }
+
+    .status-message {
+      text-align: center;
+      padding: 12px;
+      min-height: 24px;
+    }
+
+    .favourites-section {
+      padding: 30px 0;
+    }
+
+    .favourite-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      border-radius: 9px;
+    }
+
+    .favourite-item button {
+      cursor: pointer;
+      padding: 7px 12px;
+    }
+
+    .site-footer {
+      padding: 25px 0;
+      text-align: center;
+    }
+
+    @media (max-width: 800px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .map-panel {
+        position: static;
+      }
+
+      #map {
+        height: 350px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .cafe-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .search-form {
+        flex-direction: column;
+      }
+
+      .search-form button {
+        width: 100%;
+      }
+
+      .header-content {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+
 </head>
+
 <body>
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="Café Finder home"><span class="brand-icon">☕</span><span>Café<span class="brand-accent">Finder</span></span></a>
-    <nav><a href="#discover">Discover</a><a href="#favourites">Favourites <span id="favourite-count" class="count">0</span></a></nav>
+
+  <!-- ================================= -->
+  <!-- HEADER -->
+  <!-- ================================= -->
+
+  <header class="site-header">
+
+    <div class="page-container header-content">
+
+      <a href="#" class="logo">
+        ☕ Café Finder
+      </a>
+
+      <div class="header-favourites">
+        ❤️ Favourites:
+        <span id="favourite-count">0</span>
+      </div>
+
+    </div>
+
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="hero-content">
-        <p class="eyebrow">YOUR NEXT COFFEE BREAK STARTS HERE</p>
-        <h1>Find a café that<br><em>feels like you.</em></h1>
-        <p class="hero-copy">Discover cosy corners, great coffee and new work-friendly spots around Chennai.</p>
-        <a class="primary-link" href="#discover">Explore cafés <span>↓</span></a>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="sun"></div><div class="hero-note">GOOD COFFEE<br>GOOD MOOD</div>
-        <div class="coffee-cup"><div class="coffee"></div><div class="cup-handle"></div></div>
-        <div class="bean bean-one">✦</div><div class="bean bean-two">✳</div>
-      </div>
-    </section>
 
-    <section class="discover section" id="discover">
-      <div class="section-heading">
-        <div><p class="eyebrow">THE LOCAL GUIDE</p><h2>Explore cafés</h2></div>
-        <p class="section-subtitle">A little change of scenery can make your day.</p>
-      </div>
+  <!-- ================================= -->
+  <!-- HERO SECTION -->
+  <!-- ================================= -->
 
-      <form id="search-form" class="search-panel">
-        <label class="search-field"><span>⌕</span><input id="search-input" type="search" placeholder="Search café, area or neighbourhood..." value="cafes in Chennai" aria-label="Search cafés"></label>
-        <button class="search-button" type="submit">Search cafés</button>
+  <section class="hero">
+
+    <div class="page-container">
+
+      <h1>Find Your Perfect Café</h1>
+
+      <p>
+        Discover cafés, coffee shops and cosy places around Chennai.
+        Explore locations on the map and save your favourite spots.
+      </p>
+
+
+      <!-- Search Form -->
+
+      <form id="search-form" class="search-form">
+
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search cafés in Chennai..."
+          aria-label="Search for cafés or locations"
+        >
+
+        <button type="submit">
+          🔍 Search
+        </button>
+
       </form>
-      <div class="filter-row">
-        <span class="filter-label">QUICK SEARCH</span>
-        <button class="filter-chip active" data-query="cafes in Chennai" type="button">All cafés</button>
-        <button class="filter-chip" data-query="coffee shops in Adyar Chennai" type="button">Adyar</button>
-        <button class="filter-chip" data-query="cafes in Anna Nagar Chennai" type="button">Anna Nagar</button>
-        <button class="filter-chip" data-query="cafes in Velachery Chennai" type="button">Velachery</button>
-        <button class="filter-chip" data-query="cafes in T Nagar Chennai" type="button">T. Nagar</button>
+
+
+      <!-- Quick Search Buttons -->
+
+      <div class="quick-search">
+
+        <button
+          type="button"
+          data-query="cafes in Adyar Chennai"
+        >
+          📍 Adyar
+        </button>
+
+        <button
+          type="button"
+          data-query="cafes in Anna Nagar Chennai"
+        >
+          📍 Anna Nagar
+        </button>
+
+        <button
+          type="button"
+          data-query="cafes in Velachery Chennai"
+        >
+          📍 Velachery
+        </button>
+
+        <button
+          type="button"
+          data-query="cafes in T Nagar Chennai"
+        >
+          📍 T Nagar
+        </button>
+
+        <button
+          type="button"
+          data-query="cafes in OMR Chennai"
+        >
+          📍 OMR
+        </button>
+
       </div>
 
-      <div class="results-layout">
-        <div class="results-column">
-          <div class="results-header"><h3 id="results-title">Popular cafés in Chennai</h3><span id="results-count" class="muted">Demo places</span></div>
-          <div id="status-message" class="status-message" role="status">Showing sample places. Add your Google Maps API key to search live places.</div>
-          <div id="cafe-list" class="cafe-grid"></div>
-        </div>
-        <aside class="map-card">
-          <div class="map-heading"><div><p class="eyebrow">FIND YOUR WAY</p><h3>Explore the map</h3></div><span class="map-pin">⌖</span></div>
-          <div id="map" class="map">
-            <div class="map-placeholder"><span>📍</span><strong>Your café map will appear here</strong><p>Connect Google Maps to see live café locations.</p></div>
+      <!-- Search Status -->
+
+      <p
+        id="status-message"
+        class="status-message"
+        role="status"
+        aria-live="polite"
+      >
+        Welcome! Search for cafés in Chennai.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- ================================= -->
+  <!-- MAIN CONTENT -->
+  <!-- ================================= -->
+
+  <main class="main-content">
+
+    <div class="page-container">
+
+      <div class="content-grid">
+
+
+        <!-- ================================= -->
+        <!-- CAFE RESULTS -->
+        <!-- ================================= -->
+
+        <section class="results-section">
+
+          <div class="section-heading">
+
+            <h2 id="results-title">
+              Cafés near you
+            </h2>
+
+            <span>
+              <span id="results-count">0</span> results
+            </span>
+
           </div>
-          <p class="map-footnote">Live results and map require a Google Maps API key.</p>
-        </aside>
-      </div>
-    </section>
 
-    <section class="favourites-section section" id="favourites">
-      <div class="section-heading"><div><p class="eyebrow">SAVED FOR LATER</p><h2>Your favourites</h2></div></div>
-      <div id="favourites-list" class="favourites-list"><p class="empty-state">You haven't saved any cafés yet. Tap the heart on a café to save it here.</p></div>
-    </section>
+
+          <!-- Café Filters -->
+
+          <div class="filter-buttons">
+
+            <button
+              type="button"
+              data-filter="all"
+              class="active"
+            >
+              All
+            </button>
+
+            <button
+              type="button"
+              data-filter="coffee"
+            >
+              Coffee Shops
+            </button>
+
+            <button
+              type="button"
+              data-filter="bakery"
+            >
+              Bakeries
+            </button>
+
+            <button
+              type="button"
+              data-filter="restaurant"
+            >
+              Restaurants
+            </button>
+
+          </div>
+
+
+          <!-- Café Cards -->
+
+          <div
+            id="cafe-list"
+            class="cafe-grid"
+          >
+
+            <p>
+              Search for a location to discover cafés.
+            </p>
+
+          </div>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- MAP SECTION -->
+        <!-- ================================= -->
+
+        <section class="map-panel">
+
+          <div class="section-heading">
+
+            <h2>Explore the Map</h2>
+
+          </div>
+
+          <div
+            id="map"
+            aria-label="Map showing café locations in Chennai"
+          ></div>
+
+        </section>
+
+
+      </div>
+
+
+      <!-- ================================= -->
+      <!-- FAVOURITES SECTION -->
+      <!-- ================================= -->
+
+      <section class="favourites-section">
+
+        <div class="section-heading">
+
+          <h2>❤️ Your Favourite Cafés</h2>
+
+          <span id="favourite-count-secondary">
+            Saved places
+          </span>
+
+        </div>
+
+        <div id="favourites-list">
+
+          <p class="empty-message">
+            No favourite cafés saved yet.
+          </p>
+
+        </div>
+
+      </section>
+
+    </div>
+
   </main>
 
-  <footer><a class="brand" href="#"><span class="brand-icon">☕</span><span>Café<span class="brand-accent">Finder</span></span></a><p>Made for curious coffee lovers in Chennai.</p><span>© <span id="year"></span> Café Finder</span></footer>
+
+  <!-- ================================= -->
+  <!-- FOOTER -->
+  <!-- ================================= -->
+
+  <footer class="site-footer">
+
+    <div class="page-container">
+
+      <p>
+        © 2026 Café Finder.
+        Discover your next favourite café.
+      </p>
+
+      <p>
+        Maps powered by Leaflet and OpenStreetMap.
+      </p>
+
+    </div>
+
+  </footer>
+
+
+  <!-- ================================= -->
+  <!-- JAVASCRIPT FILES -->
+  <!-- Keep this exact order -->
+  <!-- ================================= -->
 
   <script src="js/config.js"></script>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  ></script>
+
   <script src="js/app.js"></script>
+
 </body>
 </html>
