@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover cafés around Chennai with Café Finder.">
+  <title>Café Finder | Discover your next favourite café</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Café Finder home"><span class="brand-icon">☕</span><span>Café<span class="brand-accent">Finder</span></span></a>
+    <nav><a href="#discover">Discover</a><a href="#favourites">Favourites <span id="favourite-count" class="count">0</span></a></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">YOUR NEXT COFFEE BREAK STARTS HERE</p>
+        <h1>Find a café that<br><em>feels like you.</em></h1>
+        <p class="hero-copy">Discover cosy corners, great coffee and new work-friendly spots around Chennai.</p>
+        <a class="primary-link" href="#discover">Explore cafés <span>↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="sun"></div><div class="hero-note">GOOD COFFEE<br>GOOD MOOD</div>
+        <div class="coffee-cup"><div class="coffee"></div><div class="cup-handle"></div></div>
+        <div class="bean bean-one">✦</div><div class="bean bean-two">✳</div>
+      </div>
+    </section>
+
+    <section class="discover section" id="discover">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE LOCAL GUIDE</p><h2>Explore cafés</h2></div>
+        <p class="section-subtitle">A little change of scenery can make your day.</p>
+      </div>
+
+      <form id="search-form" class="search-panel">
+        <label class="search-field"><span>⌕</span><input id="search-input" type="search" placeholder="Search café, area or neighbourhood..." value="cafes in Chennai" aria-label="Search cafés"></label>
+        <button class="search-button" type="submit">Search cafés</button>
+      </form>
+      <div class="filter-row">
+        <span class="filter-label">QUICK SEARCH</span>
+        <button class="filter-chip active" data-query="cafes in Chennai" type="button">All cafés</button>
+        <button class="filter-chip" data-query="coffee shops in Adyar Chennai" type="button">Adyar</button>
+        <button class="filter-chip" data-query="cafes in Anna Nagar Chennai" type="button">Anna Nagar</button>
+        <button class="filter-chip" data-query="cafes in Velachery Chennai" type="button">Velachery</button>
+        <button class="filter-chip" data-query="cafes in T Nagar Chennai" type="button">T. Nagar</button>
+      </div>
+
+      <div class="results-layout">
+        <div class="results-column">
+          <div class="results-header"><h3 id="results-title">Popular cafés in Chennai</h3><span id="results-count" class="muted">Demo places</span></div>
+          <div id="status-message" class="status-message" role="status">Showing sample places. Add your Google Maps API key to search live places.</div>
+          <div id="cafe-list" class="cafe-grid"></div>
+        </div>
+        <aside class="map-card">
+          <div class="map-heading"><div><p class="eyebrow">FIND YOUR WAY</p><h3>Explore the map</h3></div><span class="map-pin">⌖</span></div>
+          <div id="map" class="map">
+            <div class="map-placeholder"><span>📍</span><strong>Your café map will appear here</strong><p>Connect Google Maps to see live café locations.</p></div>
+          </div>
+          <p class="map-footnote">Live results and map require a Google Maps API key.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="favourites-section section" id="favourites">
+      <div class="section-heading"><div><p class="eyebrow">SAVED FOR LATER</p><h2>Your favourites</h2></div></div>
+      <div id="favourites-list" class="favourites-list"><p class="empty-state">You haven't saved any cafés yet. Tap the heart on a café to save it here.</p></div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-icon">☕</span><span>Café<span class="brand-accent">Finder</span></span></a><p>Made for curious coffee lovers in Chennai.</p><span>© <span id="year"></span> Café Finder</span></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
